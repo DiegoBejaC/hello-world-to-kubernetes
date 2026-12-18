@@ -1,0 +1,13 @@
+steps:
+# Build the image
+- name: 'gcr.io/cloud-builders/docker'
+  args: ['build', '-t', 'us-east1-docker.pkg.dev/dcarias-dev/quickstart-docker-repo/quickstart-image', '.']
+#Push the image to Artifact Registry
+- name: 'gcr.io/cloud-builders/docker'
+  args: ['push', 'us-east1-docker.pkg.dev/dcarias-dev/quickstart-docker-repo/quickstart-image']
+# Deploy image to Cloud Run
+- name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+  entrypoint: gcloud
+  args: ['run', 'deploy', 'challenge2-version1', '--image', 'us-east1-docker.pkg.dev/dcarias-dev/quickstart-docker-repo/quickstart-image', '--region', 'us-east1']
+images:
+- 'us-east1-docker.pkg.dev/dcarias-dev/quickstart-docker-repo/quickstart-image'
