@@ -11,3 +11,7 @@ steps:
   args: ['run', 'deploy', 'challenge2-version1', '--image', 'us-east1-docker.pkg.dev/dcarias-dev/quickstart-docker-repo/quickstart-image', '--region', 'us-east1']
 images:
 - 'us-east1-docker.pkg.dev/dcarias-dev/quickstart-docker-repo/quickstart-image'
+# Using the private worker pool for running the build in private VMs without internet access
+options:
+  pool:
+    name: 'projects/dcarias-dev/locations/us-east1/workerPools/private-pool-1'
