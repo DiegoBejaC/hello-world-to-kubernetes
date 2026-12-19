@@ -6,7 +6,7 @@ app = Flask(__name__)   # initialize Flask app
 # Retun message "Hello, World!"
 @app.route('/')
 def hello_world():
-    return 'Hello, World!. I did my best!'
+    return 'Hello, World!. I did my best! Thank you.'
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=True) # Run Flask app
